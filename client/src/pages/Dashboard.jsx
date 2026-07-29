@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import api from '../utils/api';
+import api, { BASE_URL } from '../utils/api';
 
 export default function Dashboard({ user }) {
   const [data, setData] = useState({ videos: [], stats: {} });
@@ -96,7 +96,7 @@ export default function Dashboard({ user }) {
               <img
                 src={
                   video.thumbnailUrl
-                    ? `http://localhost:5000${video.thumbnailUrl}`
+                    ? `${BASE_URL}${video.thumbnailUrl}`
                     : 'https://via.placeholder.com/120x68?text=No+Thumb'
                 }
                 alt={video.title}

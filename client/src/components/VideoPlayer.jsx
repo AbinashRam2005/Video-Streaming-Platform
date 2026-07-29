@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react';
+import { BASE_URL } from '../utils/api';
 
 export default function VideoPlayer({ videoId }) {
   const videoRef = useRef(null);
@@ -19,7 +20,7 @@ export default function VideoPlayer({ videoId }) {
         style={{ backgroundColor: '#000' }}
       >
         <source
-          src={`http://localhost:5000/api/videos/stream/${videoId}`}
+          src={`${BASE_URL}/api/videos/stream/${videoId}`}
           type="video/mp4"
         />
         Your browser does not support the video tag.

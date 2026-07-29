@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BASE_URL } from '../utils/api';
 
 function timeAgo(date) {
   const seconds = Math.floor((new Date() - new Date(date)) / 1000);
@@ -19,7 +20,7 @@ function timeAgo(date) {
 
 export default function VideoCard({ video }) {
   const thumbnail = video.thumbnailUrl
-    ? `http://localhost:5000${video.thumbnailUrl}`
+    ? `${BASE_URL}${video.thumbnailUrl}`
     : 'https://via.placeholder.com/320x180?text=No+Thumbnail';
 
   return (
